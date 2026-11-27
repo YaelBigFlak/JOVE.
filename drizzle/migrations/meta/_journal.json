@@ -15,6 +15,13 @@
       "when": 1795747249553,
       "tag": "0001_jove_order_integrity",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1795748376351,
+      "tag": "0002_fix_store_settings_and_storage_rls",
+      "breakpoints": true
     }
   ]
 }
