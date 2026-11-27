@@ -29,13 +29,14 @@ export const getStore = createServerFn({ method: "GET" }).handler(async () => {
   ]);
   if (products.error || settings.error || reviews.error)
     throw new Error("No pudimos cargar la tienda. Intenta de nuevo.");
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const resolved = await Promise.all(
     (products.data ?? []).map(async (p) => ({
       ...p,
       images: await Promise.all(
         p.images.map(async (image) => {
           if (!image.startsWith("storage:")) return image;
-          const { data } = await db.storage
+          const { data } = await supabaseAdmin.storage
             .from("product-images")
             .createSignedUrl(image.slice(8), 3600);
           return data?.signedUrl ?? "";
