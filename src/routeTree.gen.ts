@@ -10,10 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
+import { Route as CheckoutRouteImport } from './routes/checkout'
+import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as FavoritosRouteImport } from './routes/favoritos'
 import { Route as KitsRouteImport } from './routes/kits'
+import { Route as NosotrosRouteImport } from './routes/nosotros'
 import { Route as NovedadesRouteImport } from './routes/novedades'
+import { Route as PreguntasRouteImport } from './routes/preguntas'
+import { Route as RecuperarRouteImport } from './routes/recuperar'
+import { Route as SeguimientoRouteImport } from './routes/seguimiento'
+import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
 import { Route as ProductoIdRouteImport } from './routes/producto.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -21,9 +29,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CatalogoRoute = CatalogoRouteImport.update({
   id: '/catalogo',
   path: '/catalogo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckoutRoute = CheckoutRouteImport.update({
+  id: '/checkout',
+  path: '/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FavoritosRoute = FavoritosRouteImport.update({
@@ -36,9 +59,34 @@ const KitsRoute = KitsRouteImport.update({
   path: '/kits',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NosotrosRoute = NosotrosRouteImport.update({
+  id: '/nosotros',
+  path: '/nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NovedadesRoute = NovedadesRouteImport.update({
   id: '/novedades',
   path: '/novedades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PreguntasRoute = PreguntasRouteImport.update({
+  id: '/preguntas',
+  path: '/preguntas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarRoute = RecuperarRouteImport.update({
+  id: '/recuperar',
+  path: '/recuperar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeguimientoRoute = SeguimientoRouteImport.update({
+  id: '/seguimiento',
+  path: '/seguimiento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticasSlugRoute = PoliticasSlugRouteImport.update({
+  id: '/politicas/$slug',
+  path: '/politicas/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProductoIdRoute = ProductoIdRouteImport.update({
@@ -49,52 +97,118 @@ const ProductoIdRoute = ProductoIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/catalogo': typeof CatalogoRoute
+  '/checkout': typeof CheckoutRoute
+  '/contacto': typeof ContactoRoute
   '/favoritos': typeof FavoritosRoute
   '/kits': typeof KitsRoute
+  '/nosotros': typeof NosotrosRoute
   '/novedades': typeof NovedadesRoute
+  '/preguntas': typeof PreguntasRoute
+  '/recuperar': typeof RecuperarRoute
+  '/seguimiento': typeof SeguimientoRoute
+  '/politicas/$slug': typeof PoliticasSlugRoute
   '/producto/$id': typeof ProductoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/catalogo': typeof CatalogoRoute
+  '/checkout': typeof CheckoutRoute
+  '/contacto': typeof ContactoRoute
   '/favoritos': typeof FavoritosRoute
   '/kits': typeof KitsRoute
+  '/nosotros': typeof NosotrosRoute
   '/novedades': typeof NovedadesRoute
+  '/preguntas': typeof PreguntasRoute
+  '/recuperar': typeof RecuperarRoute
+  '/seguimiento': typeof SeguimientoRoute
+  '/politicas/$slug': typeof PoliticasSlugRoute
   '/producto/$id': typeof ProductoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
   '/catalogo': typeof CatalogoRoute
+  '/checkout': typeof CheckoutRoute
+  '/contacto': typeof ContactoRoute
   '/favoritos': typeof FavoritosRoute
   '/kits': typeof KitsRoute
+  '/nosotros': typeof NosotrosRoute
   '/novedades': typeof NovedadesRoute
+  '/preguntas': typeof PreguntasRoute
+  '/recuperar': typeof RecuperarRoute
+  '/seguimiento': typeof SeguimientoRoute
+  '/politicas/$slug': typeof PoliticasSlugRoute
   '/producto/$id': typeof ProductoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/catalogo' | '/favoritos' | '/kits' | '/novedades' | '/producto/$id'
+    | '/'
+    | '/admin'
+    | '/catalogo'
+    | '/checkout'
+    | '/contacto'
+    | '/favoritos'
+    | '/kits'
+    | '/nosotros'
+    | '/novedades'
+    | '/preguntas'
+    | '/recuperar'
+    | '/seguimiento'
+    | '/politicas/$slug'
+    | '/producto/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/catalogo' | '/favoritos' | '/kits' | '/novedades' | '/producto/$id'
+    | '/'
+    | '/admin'
+    | '/catalogo'
+    | '/checkout'
+    | '/contacto'
+    | '/favoritos'
+    | '/kits'
+    | '/nosotros'
+    | '/novedades'
+    | '/preguntas'
+    | '/recuperar'
+    | '/seguimiento'
+    | '/politicas/$slug'
+    | '/producto/$id'
   id:
     | '__root__'
     | '/'
+    | '/admin'
     | '/catalogo'
+    | '/checkout'
+    | '/contacto'
     | '/favoritos'
     | '/kits'
+    | '/nosotros'
     | '/novedades'
+    | '/preguntas'
+    | '/recuperar'
+    | '/seguimiento'
+    | '/politicas/$slug'
     | '/producto/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
   CatalogoRoute: typeof CatalogoRoute
+  CheckoutRoute: typeof CheckoutRoute
+  ContactoRoute: typeof ContactoRoute
   FavoritosRoute: typeof FavoritosRoute
   KitsRoute: typeof KitsRoute
+  NosotrosRoute: typeof NosotrosRoute
   NovedadesRoute: typeof NovedadesRoute
+  PreguntasRoute: typeof PreguntasRoute
+  RecuperarRoute: typeof RecuperarRoute
+  SeguimientoRoute: typeof SeguimientoRoute
+  PoliticasSlugRoute: typeof PoliticasSlugRoute
   ProductoIdRoute: typeof ProductoIdRoute
 }
 
@@ -107,11 +221,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/catalogo': {
       id: '/catalogo'
       path: '/catalogo'
       fullPath: '/catalogo'
       preLoaderRoute: typeof CatalogoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkout': {
+      id: '/checkout'
+      path: '/checkout'
+      fullPath: '/checkout'
+      preLoaderRoute: typeof CheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/favoritos': {
@@ -128,11 +263,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KitsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/nosotros': {
+      id: '/nosotros'
+      path: '/nosotros'
+      fullPath: '/nosotros'
+      preLoaderRoute: typeof NosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/novedades': {
       id: '/novedades'
       path: '/novedades'
       fullPath: '/novedades'
       preLoaderRoute: typeof NovedadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/preguntas': {
+      id: '/preguntas'
+      path: '/preguntas'
+      fullPath: '/preguntas'
+      preLoaderRoute: typeof PreguntasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar': {
+      id: '/recuperar'
+      path: '/recuperar'
+      fullPath: '/recuperar'
+      preLoaderRoute: typeof RecuperarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seguimiento': {
+      id: '/seguimiento'
+      path: '/seguimiento'
+      fullPath: '/seguimiento'
+      preLoaderRoute: typeof SeguimientoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politicas/$slug': {
+      id: '/politicas/$slug'
+      path: '/politicas/$slug'
+      fullPath: '/politicas/$slug'
+      preLoaderRoute: typeof PoliticasSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/producto/$id': {
@@ -147,10 +317,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
   CatalogoRoute: CatalogoRoute,
+  CheckoutRoute: CheckoutRoute,
+  ContactoRoute: ContactoRoute,
   FavoritosRoute: FavoritosRoute,
   KitsRoute: KitsRoute,
+  NosotrosRoute: NosotrosRoute,
   NovedadesRoute: NovedadesRoute,
+  PreguntasRoute: PreguntasRoute,
+  RecuperarRoute: RecuperarRoute,
+  SeguimientoRoute: SeguimientoRoute,
+  PoliticasSlugRoute: PoliticasSlugRoute,
   ProductoIdRoute: ProductoIdRoute,
 }
 export const routeTree = rootRouteImport
