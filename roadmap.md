@@ -1,4 +1,7 @@
 # JOVE
+- [x] Add Black Friday presentation using existing discounted products, without changing prices.
+- [ ] Add real success-case photographs — waiting for authorized photos from the owner.
+- [x] Verify Black Friday navigation, images and shopping flow on desktop and mobile.
 - [ ] Build the responsive storefront, 30-product catalog, favorites and persistent stock-limited bag.
 - [ ] Add detailed product gallery, zoom, and related products.
 - [ ] Connect Cloud products, settings, coupons, verified reviews, orders and protected administration.

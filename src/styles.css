@@ -41,6 +41,8 @@
   --success: oklch(0.5 0.1 150);
   --overlay: oklch(0.2 0.012 45 / 45%);
   --shadow: 0 12px 50px oklch(0.25 0.02 40 / 12%);
+  --campaign: oklch(0.24 0.008 45);
+  --campaign-foreground: oklch(0.995 0.002 70);
 }
 * {
   box-sizing: border-box;
@@ -1172,4 +1174,57 @@ textarea.field {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+.black-friday-announcement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 36px;
+  padding: 8px 20px;
+  background: var(--campaign);
+  color: var(--campaign-foreground);
+  font-size: 11px;
+  text-align: center;
+}
+.black-friday-announcement > span { font-weight: 600; }
+.black-friday-band {
+  position: relative;
+  overflow: hidden;
+  background: var(--secondary);
+  margin-top: 30px;
+}
+.black-friday-band > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.black-friday-inner { position: relative; min-height: 350px; display: flex; align-items: center; }
+.black-friday-copy { padding: 40px 0; width: 48%; max-width: 500px; }
+.black-friday-label { display: flex; align-items: center; gap: 8px; font-size: 10px; font-weight: 500; margin-bottom: 14px; }
+.black-friday-copy h1, .black-friday-copy h2 { font-size: 62px; line-height: 1.05; }
+.black-friday-copy > p { font-size: 12px; line-height: 1.7; max-width: 300px; margin: 12px 0 20px; }
+.black-friday-copy .black-friday-subtitle { font-family: var(--font-display); font-size: 27px; max-width: none; margin-bottom: 0; }
+.black-friday-subtitle em { color: var(--primary); }
+.black-friday-note { display: block; font-size: 10px; margin-top: 20px; }
+main > .black-friday-band { margin-top: 0; }
+.container-jove > .black-friday-band .container-jove { padding: 0 35px; }
+@media (min-width: 701px) and (max-width: 1150px) {
+  .nav { gap: 12px; }
+  .header-main { gap: 16px; }
+  .nav a { font-size: 10px; }
+}
+@media (max-width: 700px) {
+  .black-friday-announcement { gap: 8px; font-size: 9px; flex-wrap: wrap; }
+  .black-friday-band > img { inset: auto 0 0; height: 210px; object-position: center 62%; }
+  .black-friday-copy { width: 100%; padding: 30px 0 230px; }
+  .black-friday-copy h1, .black-friday-copy h2 { font-size: 42px; }
+  .black-friday-copy .black-friday-subtitle { font-size: 23px; }
+  .black-friday-inner { min-height: 480px; align-items: flex-start; }
+  .black-friday-label { font-size: 8px; }
+  .black-friday-note { font-size: 9px; line-height: 1.6; }
+  .container-jove > .black-friday-band .container-jove { padding: 0 20px; }
 }

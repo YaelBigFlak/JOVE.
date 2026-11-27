@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Storefront promotional selections derive from existing catalog prices in a browser-safe module; campaign presentation must not alter checkout totals.

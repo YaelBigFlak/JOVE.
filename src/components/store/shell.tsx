@@ -17,6 +17,7 @@ import { useStore } from "./store-provider";
 import { Bag } from "./bag";
 import { whatsappUrl } from "@/lib/store";
 const nav = [
+  ["/black-friday", "Black Friday"],
   ["/catalogo", "Todos los productos"],
   ["/kits", "Kits & rutinas"],
   ["/novedades", "Novedades"],
@@ -30,6 +31,9 @@ export function StoreShell({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   return (
     <>
+      <Link to="/black-friday" className="black-friday-announcement">
+        <span>BLACK FRIDAY · JOVE</span> Descubre los esenciales en oferta <ArrowRight size={13} />
+      </Link>
       <div className="announcement">
         <Truck size={13} />
         Envío gratis en compras a partir de $500 MXN<span>·</span>Un pequeño ritual, un gran cuidado

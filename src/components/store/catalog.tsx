@@ -3,11 +3,12 @@ import { SlidersHorizontal, Search } from "lucide-react";
 import { useStore } from "./store-provider";
 import { ProductCard } from "./product-card";
 import { categories } from "@/lib/store";
+import { isOnSale } from "@/lib/promotions";
 export function Catalog({
   mode = "all",
   initialSearch = "",
 }: {
-  mode?: "all" | "kits" | "new" | "favorites";
+  mode?: "all" | "kits" | "new" | "favorites" | "offers";
   initialSearch?: string;
 }) {
   const { products, favorites } = useStore();
@@ -20,9 +21,12 @@ export function Catalog({
     kits: "Tu ritual, completo",
     new: "Lo nuevo en tu ritual",
     favorites: "Tus favoritos",
+    offers: "Esenciales a un mejor precio",
   };
   const base = products.filter((p) =>
-    mode === "kits"
+    mode === "offers"
+      ? isOnSale(p)
+      : mode === "kits"
       ? p.category === "Kits de cuidado facial"
       : mode === "favorites"
         ? favorites.includes(p.id)
@@ -49,9 +53,9 @@ export function Catalog({
   return (
     <div className="container-jove">
       <div className="page-title">
-        <span className="small-label">JOVE · ESENCIALES PARA TU PIEL</span>
-        <h1>{titles[mode]}</h1>
-        <p>Pequeños momentos de cuidado. Grandes favoritos de cada día.</p>
+        <span className="small-label">JOVE · {mode === "offers" ? "SELECCIÓN BLACK FRIDAY" : "ESENCIALES PARA TU PIEL"}</span>
+        {mode === "offers" ? <h2 className="text-4xl">{titles[mode]}</h2> : <h1>{titles[mode]}</h1>}
+        <p>{mode === "offers" ? "El precio rebajado ya está incluido. Sin código adicional." : "Pequeños momentos de cuidado. Grandes favoritos de cada día."}</p>
       </div>
       <div className="filters">
         <SlidersHorizontal size={17} />
@@ -106,7 +110,7 @@ export function Catalog({
       ) : (
         <div className="empty-state">
           <Search className="mx-auto" />
-          <h2>{mode === "favorites" ? "Guarda un poco de amor" : "No encontramos productos"}</h2>
+          <h2>{mode === "favorites" ? "Guarda un poco de amor" : mode === "offers" && base.length === 0 ? "Sin ofertas disponibles por ahora" : "No encontramos productos"}</h2>
           <p>
             {mode === "favorites"
               ? "Tus esenciales favoritos aparecerán aquí."

@@ -5,6 +5,7 @@ import { useStore } from "@/components/store/store-provider";
 import { ProductCard } from "@/components/store/product-card";
 import { meta } from "@/lib/store";
 import hero from "@/assets/jove-hero.asset.json";
+import { BlackFriday } from "@/components/store/black-friday";
 export const Route = createFileRoute("/")({
   head: () =>
     meta(
@@ -77,6 +78,7 @@ function Home() {
             );
           })}
         </div>
+        <BlackFriday />
         <section className="section">
           <div className="section-heading">
             <div>
