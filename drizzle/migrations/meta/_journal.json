@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795746929738,
+      "tag": "0000_jove_store",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795747249553,
+      "tag": "0001_jove_order_integrity",
+      "breakpoints": true
+    }
+  ]
+}
