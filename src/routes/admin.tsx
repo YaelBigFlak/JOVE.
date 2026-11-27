@@ -408,7 +408,7 @@ function Admin() {
                         onClick={() =>
                           setEditing((p) => ({
                             ...p,
-                            images: p?.images?.filter((_, j) => j !== i),
+                            images: (p?.images ?? []).filter((_, j) => j !== i),
                           }))
                         }
                       >
