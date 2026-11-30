@@ -4,6 +4,7 @@
 - [x] Verify Black Friday navigation, images and shopping flow on desktop and mobile.
 - [x] Keep a balanced 15-product public catalog with a distinct image for every product.
 - [x] Add and verify the homepage editorial section with a model presenting JOVE products.
+- [ ] Generate and embed a Spanish video tutorial with a model demonstrating the three-step JOVE routine.
 - [ ] Build the responsive storefront, favorites and persistent stock-limited bag.
 - [ ] Add detailed product gallery, zoom, and related products.
 - [ ] Connect Cloud products, settings, coupons, verified reviews, orders and protected administration.
