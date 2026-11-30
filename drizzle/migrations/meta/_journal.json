@@ -22,6 +22,13 @@
       "when": 1795748376351,
       "tag": "0002_fix_store_settings_and_storage_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796054301762,
+      "tag": "0003_curate_15_products_with_unique_images",
+      "breakpoints": true
     }
   ]
 }

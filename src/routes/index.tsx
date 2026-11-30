@@ -5,6 +5,7 @@ import { useStore } from "@/components/store/store-provider";
 import { ProductCard } from "@/components/store/product-card";
 import { meta } from "@/lib/store";
 import hero from "@/assets/jove-hero.asset.json";
+import modelWithProducts from "@/assets/jove-modelo-productos.jpg";
 import { BlackFriday } from "@/components/store/black-friday";
 export const Route = createFileRoute("/")({
   head: () =>
@@ -101,6 +102,49 @@ function Home() {
           </div>
         </section>
       </div>
+      <section className="model-story" aria-labelledby="model-story-title">
+        <div className="model-story-photo">
+          <img
+            src={modelWithProducts}
+            alt="Modelo presentando el sérum, la crema y el limpiador facial JOVE"
+            loading="lazy"
+            width={1200}
+            height={1504}
+          />
+        </div>
+        <div className="model-story-copy">
+          <span className="small-label">TU MOMENTO JOVE</span>
+          <h2 id="model-story-title">
+            Esenciales que puedes ver.
+            <br />
+            <em>Un ritual que puedes sentir.</em>
+          </h2>
+          <p>
+            Conoce las texturas y presentaciones de nuestra colección. Elige cada paso de acuerdo
+            con tu piel y convierte tu cuidado diario en un momento para ti.
+          </p>
+          <ol className="model-story-steps" aria-label="Pasos de una rutina básica">
+            <li>
+              <span>01</span>
+              <strong>Limpia</strong>
+            </li>
+            <li>
+              <span>02</span>
+              <strong>Trata</strong>
+            </li>
+            <li>
+              <span>03</span>
+              <strong>Hidrata</strong>
+            </li>
+          </ol>
+          <Button asChild variant="outline" className="model-story-button">
+            <Link to="/catalogo">
+              Conocer los 15 esenciales
+              <ArrowRight size={16} />
+            </Link>
+          </Button>
+        </div>
+      </section>
       <section className="ritual-band">
         <img src={hero.url} alt="Rutina completa de cuidado facial JOVE" loading="lazy" />
         <div className="container-jove w-full">
