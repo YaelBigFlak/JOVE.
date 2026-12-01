@@ -22,7 +22,6 @@ import { Route as NovedadesRouteImport } from './routes/novedades'
 import { Route as PreguntasRouteImport } from './routes/preguntas'
 import { Route as RecuperarRouteImport } from './routes/recuperar'
 import { Route as SeguimientoRouteImport } from './routes/seguimiento'
-import { Route as TutorialRouteImport } from './routes/tutorial'
 import { Route as PoliticasSlugRouteImport } from './routes/politicas.$slug'
 import { Route as ProductoIdRouteImport } from './routes/producto.$id'
 
@@ -91,11 +90,6 @@ const SeguimientoRoute = SeguimientoRouteImport.update({
   path: '/seguimiento',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TutorialRoute = TutorialRouteImport.update({
-  id: '/tutorial',
-  path: '/tutorial',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const PoliticasSlugRoute = PoliticasSlugRouteImport.update({
   id: '/politicas/$slug',
   path: '/politicas/$slug',
@@ -121,7 +115,6 @@ export interface FileRoutesByFullPath {
   '/preguntas': typeof PreguntasRoute
   '/recuperar': typeof RecuperarRoute
   '/seguimiento': typeof SeguimientoRoute
-  '/tutorial': typeof TutorialRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/producto/$id': typeof ProductoIdRoute
 }
@@ -139,7 +132,6 @@ export interface FileRoutesByTo {
   '/preguntas': typeof PreguntasRoute
   '/recuperar': typeof RecuperarRoute
   '/seguimiento': typeof SeguimientoRoute
-  '/tutorial': typeof TutorialRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/producto/$id': typeof ProductoIdRoute
 }
@@ -158,7 +150,6 @@ export interface FileRoutesById {
   '/preguntas': typeof PreguntasRoute
   '/recuperar': typeof RecuperarRoute
   '/seguimiento': typeof SeguimientoRoute
-  '/tutorial': typeof TutorialRoute
   '/politicas/$slug': typeof PoliticasSlugRoute
   '/producto/$id': typeof ProductoIdRoute
 }
@@ -178,7 +169,6 @@ export interface FileRouteTypes {
     | '/preguntas'
     | '/recuperar'
     | '/seguimiento'
-    | '/tutorial'
     | '/politicas/$slug'
     | '/producto/$id'
   fileRoutesByTo: FileRoutesByTo
@@ -196,7 +186,6 @@ export interface FileRouteTypes {
     | '/preguntas'
     | '/recuperar'
     | '/seguimiento'
-    | '/tutorial'
     | '/politicas/$slug'
     | '/producto/$id'
   id:
@@ -214,7 +203,6 @@ export interface FileRouteTypes {
     | '/preguntas'
     | '/recuperar'
     | '/seguimiento'
-    | '/tutorial'
     | '/politicas/$slug'
     | '/producto/$id'
   fileRoutesById: FileRoutesById
@@ -233,7 +221,6 @@ export interface RootRouteChildren {
   PreguntasRoute: typeof PreguntasRoute
   RecuperarRoute: typeof RecuperarRoute
   SeguimientoRoute: typeof SeguimientoRoute
-  TutorialRoute: typeof TutorialRoute
   PoliticasSlugRoute: typeof PoliticasSlugRoute
   ProductoIdRoute: typeof ProductoIdRoute
 }
@@ -331,13 +318,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeguimientoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/tutorial': {
-      id: '/tutorial'
-      path: '/tutorial'
-      fullPath: '/tutorial'
-      preLoaderRoute: typeof TutorialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/politicas/$slug': {
       id: '/politicas/$slug'
       path: '/politicas/$slug'
@@ -369,7 +349,6 @@ const rootRouteChildren: RootRouteChildren = {
   PreguntasRoute: PreguntasRoute,
   RecuperarRoute: RecuperarRoute,
   SeguimientoRoute: SeguimientoRoute,
-  TutorialRoute: TutorialRoute,
   PoliticasSlugRoute: PoliticasSlugRoute,
   ProductoIdRoute: ProductoIdRoute,
 }

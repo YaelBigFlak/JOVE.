@@ -7,7 +7,6 @@ import { meta } from "@/lib/store";
 import hero from "@/assets/jove-hero.asset.json";
 import modelWithProducts from "@/assets/jove-modelo-productos.jpg";
 import { BlackFriday } from "@/components/store/black-friday";
-import { RoutineTutorial } from "@/components/store/routine-tutorial";
 export const Route = createFileRoute("/")({
   head: () =>
     meta(
@@ -146,7 +145,6 @@ function Home() {
           </Button>
         </div>
       </section>
-      <RoutineTutorial />
       <section className="ritual-band">
         <img src={hero.url} alt="Rutina completa de cuidado facial JOVE" loading="lazy" />
         <div className="container-jove w-full">

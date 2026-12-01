@@ -21,7 +21,6 @@ const nav = [
   ["/catalogo", "Todos los productos"],
   ["/kits", "Kits & rutinas"],
   ["/novedades", "Novedades"],
-  ["/tutorial", "Tutorial"],
   ["/nosotros", "Nuestra esencia"],
 ] as const;
 export function StoreShell({ children }: { children: ReactNode }) {
@@ -159,7 +158,6 @@ export function StoreShell({ children }: { children: ReactNode }) {
                 <Link to="/nosotros">Quiénes somos</Link>
                 <Link to="/contacto">Contacto</Link>
                 <Link to="/seguimiento">Seguimiento de pedido</Link>
-                <Link to="/tutorial">Tutorial de aplicación</Link>
               </div>
             </div>
             <div>
