@@ -11,6 +11,6 @@
 - [ ] Add manual-transfer checkout and private order tracking; external payment integrations wait for user approval.
 - [ ] Add information pages and WhatsApp contact using +52 5618472027.
 - [ ] Verify storefront flows, shipping threshold, stock rules, responsive layouts, and commit changes.
-- [ ] Add the requested payment-method presentation to checkout without simulating unavailable charges.
+- [x] Add the requested payment-method presentation to checkout without simulating unavailable charges.
 - [ ] Connect and verify real card/MSI, OXXO, Mercado Pago, PayPal, Kueski Pay, Aplazo and Bitcoin payments; each waits for its provider account, credentials and owner approval. Mercado Pago linking was cancelled.
 - [ ] Production activation: administrator identity, verified product claims/photos, bank details, shipping/policies and external payment credentials require the owner.
