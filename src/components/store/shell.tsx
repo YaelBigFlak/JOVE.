@@ -20,6 +20,7 @@ const nav = [
   ["/black-friday", "Black Friday"],
   ["/catalogo", "Todos los productos"],
   ["/kits", "Kits & rutinas"],
+  ["/asesoria", "Asesoría IA"],
   ["/novedades", "Novedades"],
   ["/nosotros", "Nuestra esencia"],
 ] as const;
@@ -155,6 +156,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
               <div className="footer-links">
                 <Link to="/catalogo">Todos los productos</Link>
                 <Link to="/kits">Kits & rutinas</Link>
+                <Link to="/asesoria">Asesoría facial IA</Link>
                 <Link to="/nosotros">Quiénes somos</Link>
                 <Link to="/contacto">Contacto</Link>
                 <Link to="/seguimiento">Seguimiento de pedido</Link>

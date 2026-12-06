@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AsesoriaRouteImport } from './routes/asesoria'
 import { Route as BlackFridayRouteImport } from './routes/black-friday'
 import { Route as CatalogoRouteImport } from './routes/catalogo'
 import { Route as CheckoutRouteImport } from './routes/checkout'
@@ -33,6 +34,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AsesoriaRoute = AsesoriaRouteImport.update({
+  id: '/asesoria',
+  path: '/asesoria',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlackFridayRoute = BlackFridayRouteImport.update({
@@ -104,6 +110,7 @@ const ProductoIdRoute = ProductoIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/asesoria': typeof AsesoriaRoute
   '/black-friday': typeof BlackFridayRoute
   '/catalogo': typeof CatalogoRoute
   '/checkout': typeof CheckoutRoute
@@ -121,6 +128,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/asesoria': typeof AsesoriaRoute
   '/black-friday': typeof BlackFridayRoute
   '/catalogo': typeof CatalogoRoute
   '/checkout': typeof CheckoutRoute
@@ -139,6 +147,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
+  '/asesoria': typeof AsesoriaRoute
   '/black-friday': typeof BlackFridayRoute
   '/catalogo': typeof CatalogoRoute
   '/checkout': typeof CheckoutRoute
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/admin'
+    | '/asesoria'
     | '/black-friday'
     | '/catalogo'
     | '/checkout'
@@ -175,6 +185,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/admin'
+    | '/asesoria'
     | '/black-friday'
     | '/catalogo'
     | '/checkout'
@@ -192,6 +203,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/admin'
+    | '/asesoria'
     | '/black-friday'
     | '/catalogo'
     | '/checkout'
@@ -210,6 +222,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
+  AsesoriaRoute: typeof AsesoriaRoute
   BlackFridayRoute: typeof BlackFridayRoute
   CatalogoRoute: typeof CatalogoRoute
   CheckoutRoute: typeof CheckoutRoute
@@ -239,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/asesoria': {
+      id: '/asesoria'
+      path: '/asesoria'
+      fullPath: '/asesoria'
+      preLoaderRoute: typeof AsesoriaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/black-friday': {
@@ -338,6 +358,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
+  AsesoriaRoute: AsesoriaRoute,
   BlackFridayRoute: BlackFridayRoute,
   CatalogoRoute: CatalogoRoute,
   CheckoutRoute: CheckoutRoute,
